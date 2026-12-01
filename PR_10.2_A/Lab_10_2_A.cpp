@@ -23,19 +23,34 @@ int main() {
     SetConsoleOutputCP(1251);
 #endif
 
-    int N;
-    cout << "Введіть кількість студентів N: ";
-    cin >> N;
-
-    if (N <= 0) {
-        cout << "Кількість студентів має бути більшою за 0!" << endl;
-        return 1;
-    }
+    int N = 5;
+    cout << "Кількість студентів N = " << N << " (автоматичне заповнення)" << endl;
 
     Student* p = new Student[N];
     int* I = nullptr;
 
-    int menuItem;
+    // Автоматична демонстрація всіх операцій одразу після запуску
+    CreateRandom(p, N);
+    cout << "\n[1] Початковий масив (автозаповнення):" << endl;
+    Print(p, N);
+
+    I = IndexSort(p, N);
+    cout << "\n[2] Індексне впорядкування:" << endl;
+    PrintIndexSorted(p, I, N);
+
+    Sort(p, N);
+    cout << "\n[3] Фізичне впорядкування (курс зрост. -> інформатика зрост. -> прізвище спад.):" << endl;
+    Print(p, N);
+
+    const Student& target = p[N / 2];
+    int autoIdx = BinSearch(p, N, target.prizv, target.kurs, target.informatyka);
+    cout << "\n[4] Автоматичний бінарний пошук (" << target.prizv
+         << ", курс " << target.kurs << ", інформатика " << target.informatyka << "):" << endl;
+    if (autoIdx != -1) {
+        cout << "  Студента ЗНАЙДЕНО під номером " << autoIdx + 1 << " у впорядкованому масиві." << endl;
+    }
+
+    int menuItem = 0;
     do {
         cout << "\n================= МЕНЮ =================" << endl;
         cout << "  [1] - Введення даних з клавіатури" << endl;
@@ -43,11 +58,20 @@ int main() {
         cout << "  [3] - Фізичне впорядкування даних" << endl;
         cout << "  [4] - Бінарний пошук студента" << endl;
         cout << "  [5] - Індексне впорядкування та вивід" << endl;
-        cout << "  [6] - Автозаповнення випадковими даними" << endl;
-        cout << "  [0] - Вихід та завершення роботи" << endl;
+        cout << "  [6] - Нове автозаповнення випадковими даними" << endl;
+        cout << "  [0] - Вихід (або просто Enter)" << endl;
         cout << "========================================" << endl;
         cout << "Ваш вибір: ";
-        cin >> menuItem;
+        string choiceLine;
+        if (!getline(cin, choiceLine) || choiceLine.empty()) {
+            menuItem = 0;
+        } else {
+            try {
+                menuItem = stoi(choiceLine);
+            } catch (...) {
+                menuItem = -1;
+            }
+        }
 
         switch (menuItem) {
         case 1:
@@ -71,6 +95,7 @@ int main() {
             cin >> searchKurs;
             cout << "Введіть оцінку з інформатики: ";
             cin >> searchMark;
+            cin.ignore(10000, '\n');
 
             int foundIdx = BinSearch(p, N, searchPrizv, searchKurs, searchMark);
             if (foundIdx != -1) {

@@ -23,25 +23,11 @@ int main() {
     SetConsoleOutputCP(1251);
 #endif
 
-    int N;
-    cout << "Введіть кількість студентів N: ";
-    cin >> N;
-
-    if (N <= 0) {
-        cout << "Кількість студентів має бути більшою за 0!" << endl;
-        return 1;
-    }
+    int N = 5;
+    cout << "Кількість студентів N = " << N << " (автоматичне заповнення)" << endl;
 
     Student* p = new Student[N];
-
-    int mode;
-    cout << "Спосіб заповнення (1 - автозаповнення, 2 - вручну): ";
-    cin >> mode;
-    if (mode == 2)
-        Create(p, N);
-    else
-        CreateRandom(p, N);
-
+    CreateRandom(p, N);
     Print(p, N);
 
     double avg[5];
