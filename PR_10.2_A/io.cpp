@@ -116,27 +116,31 @@ void CreateRandom(Student* p, const int N) {
     }
 }
 
+static const string specTable[5] = {
+    "Комп. науки", "Інформатика", "Мат. та ек.", "Фіз. та інф.", "Труд. навч."
+};
+
 void PrintHeader() {
-    cout << "\n" << string(78, '=') << "\n";
+    cout << "\n" << string(64, '=') << "\n";
     cout << "| " << FitCell("№", 2, true)
-         << " | " << FitCell("Прізвище", 14, false)
+         << " | " << FitCell("Прізвище", 11, false)
          << " | " << FitCell("Курс", 4, true)
-         << " | " << FitCell("Спеціальність", 17, false)
-         << " | " << FitCell("Фізика", 6, true)
-         << " | " << FitCell("Матем.", 6, true)
-         << " | " << FitCell("Інформ.", 7, true)
+         << " | " << FitCell("Спеціальність", 13, false)
+         << " | " << FitCell("Фіз.", 4, true)
+         << " | " << FitCell("Мат.", 4, true)
+         << " | " << FitCell("Інф.", 4, true)
          << " |\n";
-    cout << string(78, '-') << "\n";
+    cout << string(64, '-') << "\n";
 }
 
 void PrintRow(const Student& s, int rowNum) {
     cout << "| " << FitCell(to_string(rowNum), 2, true)
-         << " | " << FitCell(s.prizv, 14, false)
+         << " | " << FitCell(s.prizv, 11, false)
          << " | " << FitCell(to_string(s.kurs), 4, true)
-         << " | " << FitCell(specStr[s.spec], 17, false)
-         << " | " << FitCell(to_string(s.fizyka), 6, true)
-         << " | " << FitCell(to_string(s.matematika), 6, true)
-         << " | " << FitCell(to_string(s.informatyka), 7, true)
+         << " | " << FitCell(specTable[s.spec], 13, false)
+         << " | " << FitCell(to_string(s.fizyka), 4, true)
+         << " | " << FitCell(to_string(s.matematika), 4, true)
+         << " | " << FitCell(to_string(s.informatyka), 4, true)
          << " |\n";
 }
 
@@ -144,12 +148,12 @@ void Print(const Student* p, const int N) {
     PrintHeader();
     for (int i = 0; i < N; i++)
         PrintRow(p[i], i + 1);
-    cout << string(78, '=') << "\n";
+    cout << string(64, '=') << "\n";
 }
 
 void PrintIndexSorted(const Student* p, const int* I, const int N) {
     PrintHeader();
     for (int i = 0; i < N; i++)
         PrintRow(p[I[i]], i + 1);
-    cout << string(78, '=') << "\n";
+    cout << string(64, '=') << "\n";
 }

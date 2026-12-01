@@ -126,32 +126,36 @@ void CreateRandom(Student* p, const int N) {
     }
 }
 
+static const string specTable[5] = {
+    "Комп.науки", "Інформат.", "Мат. і ек.", "Фіз. і інф", "Труд.навч."
+};
+
 void PrintHeader() {
-    cout << "\n" << string(84, '=') << "\n";
+    cout << "\n" << string(67, '=') << "\n";
     cout << "| " << FitCell("№", 2, true)
-         << " | " << FitCell("Прізвище", 13, false)
-         << " | " << FitCell("Курс", 4, true)
-         << " | " << FitCell("Спеціальність", 17, false)
-         << " | " << FitCell("Фіз.", 4, true)
-         << " | " << FitCell("Мат.", 4, true)
-         << " | " << FitCell("Прог", 4, true)
-         << " | " << FitCell("Ч.м.", 4, true)
-         << " | " << FitCell("Пед.", 4, true)
+         << " | " << FitCell("Прізвище", 10, false)
+         << " | " << FitCell("Кр", 2, true)
+         << " | " << FitCell("Спец.", 10, false)
+         << " | " << FitCell("Фіз", 3, true)
+         << " | " << FitCell("Мат", 3, true)
+         << " | " << FitCell("Прг", 3, true)
+         << " | " << FitCell("Ч.м", 3, true)
+         << " | " << FitCell("Пед", 3, true)
          << " |\n";
-    cout << string(84, '-') << "\n";
+    cout << string(67, '-') << "\n";
 }
 
 void PrintRow(const Student& s, int rowNum) {
     int thirdMark = s.programuvannya; // зчитуємо один раз із спільної пам'яті union
     cout << "| " << FitCell(to_string(rowNum), 2, true)
-         << " | " << FitCell(s.prizv, 13, false)
-         << " | " << FitCell(to_string(s.kurs), 4, true)
-         << " | " << FitCell(specStr[s.spec], 17, false)
-         << " | " << FitCell(to_string(s.fizyka), 4, true)
-         << " | " << FitCell(to_string(s.matematika), 4, true)
-         << " | " << FitCell(s.spec == KN ? to_string(thirdMark) : "-", 4, true)
-         << " | " << FitCell(s.spec == IN ? to_string(thirdMark) : "-", 4, true)
-         << " | " << FitCell(s.spec > IN  ? to_string(thirdMark) : "-", 4, true)
+         << " | " << FitCell(s.prizv, 10, false)
+         << " | " << FitCell(to_string(s.kurs), 2, true)
+         << " | " << FitCell(specTable[s.spec], 10, false)
+         << " | " << FitCell(to_string(s.fizyka), 3, true)
+         << " | " << FitCell(to_string(s.matematika), 3, true)
+         << " | " << FitCell(s.spec == KN ? to_string(thirdMark) : "-", 3, true)
+         << " | " << FitCell(s.spec == IN ? to_string(thirdMark) : "-", 3, true)
+         << " | " << FitCell(s.spec > IN  ? to_string(thirdMark) : "-", 3, true)
          << " |\n";
 }
 
@@ -159,12 +163,12 @@ void Print(const Student* p, const int N) {
     PrintHeader();
     for (int i = 0; i < N; i++)
         PrintRow(p[i], i + 1);
-    cout << string(84, '=') << "\n";
+    cout << string(67, '=') << "\n";
 }
 
 void PrintIndexSorted(const Student* p, const int* I, const int N) {
     PrintHeader();
     for (int i = 0; i < N; i++)
         PrintRow(p[I[i]], i + 1);
-    cout << string(84, '=') << "\n";
+    cout << string(67, '=') << "\n";
 }

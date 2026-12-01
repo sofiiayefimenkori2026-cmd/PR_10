@@ -126,28 +126,31 @@ void CreateRandom(Student* p, const int N) {
 }
 
 void Print(const Student* p, const int N) {
-    const string eqLine(78, '=');
-    const string dashLine(78, '-');
+    static const string specTable[5] = {
+        "Комп. науки", "Інформатика", "Мат. та ек.", "Фіз. та інф.", "Труд. навч."
+    };
+    const string eqLine(64, '=');
+    const string dashLine(64, '-');
 
     cout << "\n" << eqLine << "\n";
     cout << "| " << FitCell("№", 2, true)
-         << " | " << FitCell("Прізвище", 14, false)
+         << " | " << FitCell("Прізвище", 11, false)
          << " | " << FitCell("Курс", 4, true)
-         << " | " << FitCell("Спеціальність", 17, false)
-         << " | " << FitCell("Фізика", 6, true)
-         << " | " << FitCell("Матем.", 6, true)
-         << " | " << FitCell("Інформ.", 7, true)
+         << " | " << FitCell("Спеціальність", 13, false)
+         << " | " << FitCell("Фіз.", 4, true)
+         << " | " << FitCell("Мат.", 4, true)
+         << " | " << FitCell("Інф.", 4, true)
          << " |\n";
     cout << dashLine << "\n";
 
     for (int i = 0; i < N; i++) {
         cout << "| " << FitCell(to_string(i + 1), 2, true)
-             << " | " << FitCell(p[i].prizv, 14, false)
+             << " | " << FitCell(p[i].prizv, 11, false)
              << " | " << FitCell(to_string(p[i].kurs), 4, true)
-             << " | " << FitCell(specStr[p[i].spec], 17, false)
-             << " | " << FitCell(to_string(p[i].fizyka), 6, true)
-             << " | " << FitCell(to_string(p[i].matematika), 6, true)
-             << " | " << FitCell(to_string(p[i].informatyka), 7, true)
+             << " | " << FitCell(specTable[p[i].spec], 13, false)
+             << " | " << FitCell(to_string(p[i].fizyka), 4, true)
+             << " | " << FitCell(to_string(p[i].matematika), 4, true)
+             << " | " << FitCell(to_string(p[i].informatyka), 4, true)
              << " |\n";
     }
     cout << eqLine << "\n";

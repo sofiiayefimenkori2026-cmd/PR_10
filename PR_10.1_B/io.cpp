@@ -135,33 +135,36 @@ void CreateRandom(Student* p, const int N) {
 }
 
 void Print(const Student* p, const int N) {
-    const string eqLine(84, '=');
-    const string dashLine(84, '-');
+    static const string specTable[5] = {
+        "Комп.науки", "Інформат.", "Мат. і ек.", "Фіз. і інф", "Труд.навч."
+    };
+    const string eqLine(67, '=');
+    const string dashLine(67, '-');
 
     cout << "\n" << eqLine << "\n";
     cout << "| " << FitCell("№", 2, true)
-         << " | " << FitCell("Прізвище", 13, false)
-         << " | " << FitCell("Курс", 4, true)
-         << " | " << FitCell("Спеціальність", 17, false)
-         << " | " << FitCell("Фіз.", 4, true)
-         << " | " << FitCell("Мат.", 4, true)
-         << " | " << FitCell("Прог", 4, true)
-         << " | " << FitCell("Ч.м.", 4, true)
-         << " | " << FitCell("Пед.", 4, true)
+         << " | " << FitCell("Прізвище", 10, false)
+         << " | " << FitCell("Кр", 2, true)
+         << " | " << FitCell("Спец.", 10, false)
+         << " | " << FitCell("Фіз", 3, true)
+         << " | " << FitCell("Мат", 3, true)
+         << " | " << FitCell("Прг", 3, true)
+         << " | " << FitCell("Ч.м", 3, true)
+         << " | " << FitCell("Пед", 3, true)
          << " |\n";
     cout << dashLine << "\n";
 
     for (int i = 0; i < N; i++) {
         int thirdMark = p[i].programuvannya; // зчитуємо один раз із спільної пам'яті union
         cout << "| " << FitCell(to_string(i + 1), 2, true)
-             << " | " << FitCell(p[i].prizv, 13, false)
-             << " | " << FitCell(to_string(p[i].kurs), 4, true)
-             << " | " << FitCell(specStr[p[i].spec], 17, false)
-             << " | " << FitCell(to_string(p[i].fizyka), 4, true)
-             << " | " << FitCell(to_string(p[i].matematika), 4, true)
-             << " | " << FitCell(p[i].spec == KN ? to_string(thirdMark) : "-", 4, true)
-             << " | " << FitCell(p[i].spec == IN ? to_string(thirdMark) : "-", 4, true)
-             << " | " << FitCell(p[i].spec > IN  ? to_string(thirdMark) : "-", 4, true)
+             << " | " << FitCell(p[i].prizv, 10, false)
+             << " | " << FitCell(to_string(p[i].kurs), 2, true)
+             << " | " << FitCell(specTable[p[i].spec], 10, false)
+             << " | " << FitCell(to_string(p[i].fizyka), 3, true)
+             << " | " << FitCell(to_string(p[i].matematika), 3, true)
+             << " | " << FitCell(p[i].spec == KN ? to_string(thirdMark) : "-", 3, true)
+             << " | " << FitCell(p[i].spec == IN ? to_string(thirdMark) : "-", 3, true)
+             << " | " << FitCell(p[i].spec > IN  ? to_string(thirdMark) : "-", 3, true)
              << " |\n";
     }
     cout << eqLine << "\n";
