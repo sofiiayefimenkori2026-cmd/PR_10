@@ -6,7 +6,7 @@
 
 #include "io.h"
 #include <iostream>
-#include <iomanip>
+#include <string>
 
 using namespace std;
 
@@ -33,6 +33,29 @@ const string subjectTitles[5] = {
     "Чис. методи (IN)  ",
     "Педагогіка        "
 };
+
+// Підрахунок реальної кількості символів (UTF-8) для рівного вирівнювання кирилиці
+static int DisplayLen(const string& s) {
+#if defined(_WIN32)
+    return (int)s.length();
+#else
+    int len = 0;
+    for (unsigned char c : s) {
+        if ((c & 0xC0) != 0x80) len++;
+    }
+    return len;
+#endif
+}
+
+static string PadLeft(const string& s, int width) {
+    int pad = width - DisplayLen(s);
+    return (pad > 0) ? (s + string(pad, ' ')) : s;
+}
+
+static string PadRight(const string& s, int width) {
+    int pad = width - DisplayLen(s);
+    return (pad > 0) ? (string(pad, ' ') + s) : s;
+}
 
 void Create(Student* p, const int N) {
     int ispec;
@@ -63,31 +86,34 @@ void Create(Student* p, const int N) {
 }
 
 void Print(const Student* p, const int N) {
-    cout << "\n========================================================================================================\n";
-    cout << "| " << setw(3)  << right << "№"
-         << " | " << setw(14) << left  << "Прізвище"
-         << " | " << setw(4)  << right << "Курс"
-         << " | " << setw(18) << left  << "Спеціальність"
-         << " | " << setw(6)  << right << "Фізика"
-         << " | " << setw(6)  << right << "Матем."
-         << " | " << setw(6)  << right << "Прогр."
-         << " | " << setw(8)  << right << "Чис.мет."
-         << " | " << setw(6)  << right << "Педаг."
+    const string eqLine(101, '=');
+    const string dashLine(101, '-');
+
+    cout << "\n" << eqLine << "\n";
+    cout << "| " << PadRight("№", 3)
+         << " | " << PadLeft("Прізвище", 16)
+         << " | " << PadRight("Курс", 4)
+         << " | " << PadLeft("Спеціальність", 18)
+         << " | " << PadRight("Фізика", 6)
+         << " | " << PadRight("Матем.", 6)
+         << " | " << PadRight("Прогр.", 6)
+         << " | " << PadRight("Чис.мет.", 8)
+         << " | " << PadRight("Педаг.", 6)
          << " |\n";
-    cout << "--------------------------------------------------------------------------------------------------------\n";
+    cout << dashLine << "\n";
 
     for (int i = 0; i < N; i++) {
         int thirdMark = p[i].programuvannya; // зчитуємо один раз із спільної пам'яті union
-        cout << "| " << setw(3)  << right << i + 1
-             << " | " << setw(14) << left  << p[i].prizv
-             << " | " << setw(4)  << right << p[i].kurs
-             << " | " << setw(18) << left  << specStr[p[i].spec]
-             << " | " << setw(6)  << right << p[i].fizyka
-             << " | " << setw(6)  << right << p[i].matematika
-             << " | " << setw(6)  << right << (p[i].spec == KN ? to_string(thirdMark) : "-")
-             << " | " << setw(8)  << right << (p[i].spec == IN ? to_string(thirdMark) : "-")
-             << " | " << setw(6)  << right << (p[i].spec > IN  ? to_string(thirdMark) : "-")
+        cout << "| " << PadRight(to_string(i + 1), 3)
+             << " | " << PadLeft(p[i].prizv, 16)
+             << " | " << PadRight(to_string(p[i].kurs), 4)
+             << " | " << PadLeft(specStr[p[i].spec], 18)
+             << " | " << PadRight(to_string(p[i].fizyka), 6)
+             << " | " << PadRight(to_string(p[i].matematika), 6)
+             << " | " << PadRight(p[i].spec == KN ? to_string(thirdMark) : "-", 6)
+             << " | " << PadRight(p[i].spec == IN ? to_string(thirdMark) : "-", 8)
+             << " | " << PadRight(p[i].spec > IN  ? to_string(thirdMark) : "-", 6)
              << " |\n";
     }
-    cout << "========================================================================================================\n";
+    cout << eqLine << "\n";
 }
