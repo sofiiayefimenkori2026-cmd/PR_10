@@ -5,6 +5,8 @@
 // Варіант 8
 
 #include "io.h"
+#include <cstdlib>
+#include <ctime>
 #include <iostream>
 #include <limits>
 #include <string>
@@ -92,6 +94,25 @@ void Create(Student* p, const int N) {
         p[i].fizyka = ReadInt("  Оцінка з фізики: ");
         p[i].matematika = ReadInt("  Оцінка з математики: ");
         p[i].informatyka = ReadInt("  Оцінка з інформатики: ");
+    }
+}
+
+void CreateRandom(Student* p, const int N) {
+    static const string surnames[] = {
+        "Іваненко", "Петренко", "Сидоренко", "Коваль", "Шевченко",
+        "Бойко", "Мельник", "Бондаренко", "Ткаченко", "Кравченко",
+        "Олійник", "Мороз", "Лисенко", "Савченко", "Руденко"
+    };
+    const int numSurnames = sizeof(surnames) / sizeof(surnames[0]);
+
+    srand((unsigned)time(nullptr));
+    for (int i = 0; i < N; i++) {
+        p[i].prizv = surnames[rand() % numSurnames];
+        p[i].kurs = 1 + rand() % 5;
+        p[i].spec = (Spec)(rand() % 5);
+        p[i].fizyka = 2 + rand() % 4;
+        p[i].matematika = 2 + rand() % 4;
+        p[i].informatyka = 2 + rand() % 4;
     }
 }
 

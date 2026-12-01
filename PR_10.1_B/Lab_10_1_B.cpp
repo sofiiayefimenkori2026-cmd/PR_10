@@ -34,7 +34,14 @@ int main() {
 
     Student* p = new Student[N];
 
-    Create(p, N);
+    int mode;
+    cout << "Спосіб заповнення (1 - автозаповнення, 2 - вручну): ";
+    cin >> mode;
+    if (mode == 2)
+        Create(p, N);
+    else
+        CreateRandom(p, N);
+
     Print(p, N);
 
     double avg[5];

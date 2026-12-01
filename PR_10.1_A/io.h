@@ -8,4 +8,5 @@
 #include "student.h"
 
 void Create(Student* p, const int N);
+void CreateRandom(Student* p, const int N);
 void Print(const Student* p, const int N);
